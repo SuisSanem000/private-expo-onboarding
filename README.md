@@ -1,41 +1,26 @@
 # Private Expo Onboarding
 
-Personal onboarding workspace for preparing for a new engineering role. Learning tracks, plans, and tasks evolve incrementally as new context is added to [resources/](./resources/).
+Personal onboarding and study workspace to prepare for a new engineering role. Resources arrive step by step in [resources/](./resources/), starting with CTO Serhii's PixiJS v8 priorities in [cto-said-before-onboarding.md](./resources/cto-said-before-onboarding.md).
 
----
+## Current Status
 
-## Quick Status
+- **Status:** Initialized — Track 1 (`cto-said-before-onboarding.md`) plan and study summary ready for review.
+- **Git Mode:** `local-only` *(local commits only; no remote pushes unless switched to `private-remote`)*.
+- **Communication Rule:** Full responses are saved under `docs/logs/YYYYMMDD/`; chat replies contain only the clickable `file://` link to the response log file (see [git-and-logging.md](./_agent/rules/git-and-logging.md)).
 
-| Item | Value |
+## Folder & Document Map
+
+| Path | Purpose |
 | :--- | :--- |
-| **Status** | Initialized — CTO PixiJS v8 study plan and guide ready (no code yet) |
-| **Git Mode** | `local-only` |
-| **Current Focus** | Studying PixiJS v8 docs and performance optimization per [cto-said-before-onboarding.md](./resources/cto-said-before-onboarding.md) |
-
----
-
-## Folder Map
-
-| Folder | Purpose | Key Link |
-| :--- | :--- | :--- |
-| `resources/` | Read-only reference materials provided by the user | [cto-said-before-onboarding.md](./resources/cto-said-before-onboarding.md) |
-| `docs/` | Project state, learning plan, and concept architecture | [docs/README.md](./docs/README.md) |
-| `docs/study/` | Topic-specific onboarding study guides | [pixijs-v8-cto-study-guide.md](./docs/study/pixijs-v8-cto-study-guide.md) |
-| `docs/logs/` | Dated, ordered markdown log archive (one file per agent reply) | [docs/logs/README.md](./docs/logs/README.md) |
-| `_agent/` | Workflow rules and reusable agent skills | [planning-and-communication.md](./_agent/rules/planning-and-communication.md) |
-
----
-
-## Key Entry Points
-
-- [STATE.md](./docs/STATE.md) — Current focus, task checklist, open blockers, and changelog.
-- [PLAN.md](./docs/PLAN.md) — Phased learning roadmap, scope, risks, and verification plan.
-- [ARCHITECTURE.md](./docs/ARCHITECTURE.md) — PixiJS v8 mental model, render loop, and glossary.
-- [pixijs-v8-cto-study-guide.md](./docs/study/pixijs-v8-cto-study-guide.md) — Detailed breakdown of CTO Serhii's PixiJS v8 links.
-- [docs/logs/README.md](./docs/logs/README.md) — Log index and naming convention.
-
----
+| [resources/](./resources/) | Read-only user-provided onboarding context and CTO notes |
+| [docs/README.md](./docs/README.md) | Documentation index |
+| [docs/STATE.md](./docs/STATE.md) | Living project state, checklist, blockers, and changelog |
+| [docs/PLAN.md](./docs/PLAN.md) | Active phased learning roadmap (awaiting approval) |
+| [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md) | PixiJS v8 mental model, frame pipeline, and glossary |
+| [docs/pixijs-v8-onboarding-guide.md](./docs/pixijs-v8-onboarding-guide.md) | Complete summary of CTO Serhii's PixiJS v8 links and doc map |
+| [docs/logs/README.md](./docs/logs/README.md) | Dated, sequential session log archive |
+| [_agent/rules/git-and-logging.md](./_agent/rules/git-and-logging.md) | Git, logging, and log-only chat reply rules |
 
 ## Next Step
 
-Review [PLAN.md](./docs/PLAN.md) and [pixijs-v8-cto-study-guide.md](./docs/study/pixijs-v8-cto-study-guide.md), confirm `Git Mode`, and either pick a PixiJS v8 topic to go deeper on or add the next reference file to `resources/`.
+Review [docs/PLAN.md](./docs/PLAN.md) and [docs/pixijs-v8-onboarding-guide.md](./docs/pixijs-v8-onboarding-guide.md), then confirm which study phase to start or add the next file to [resources/](./resources/).

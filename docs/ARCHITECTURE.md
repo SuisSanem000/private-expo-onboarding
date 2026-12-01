@@ -1,55 +1,61 @@
 # Architecture & Concept Notes — PixiJS v8
 
-> Concept map and mental model for learning PixiJS v8 before onboarding. For the detailed CTO study checklist and optimization rules, see [pixijs-v8-cto-study-guide.md](./study/pixijs-v8-cto-study-guide.md).
+Mental model for PixiJS v8 based on [cto-said-before-onboarding.md](../resources/cto-said-before-onboarding.md) and the official PixiJS 8.x guides. See [pixijs-v8-onboarding-guide.md](./pixijs-v8-onboarding-guide.md) for the full topic summary and [PLAN.md](./PLAN.md) for the study roadmap.
 
 ---
 
 ## Overview
 
-**PixiJS v8** is a 2D rendering engine for the web powered by **WebGPU** (when available) with automatic **WebGL2** fallback. It ships as a single unified package (`pixi.js`) and uses asynchronous setup (`const app = new Application(); await app.init({...});`).
-
-Unlike DOM UI frameworks that react only when elements change, PixiJS drives a continuous real-time frame loop via `requestAnimationFrame`.
-
----
-
-## Core Render Loop
-
-Every frame runs three ordered phases:
-
-1. **Ticker Callbacks (User Logic):** Calculates `deltaTime` since the previous frame and runs registered update callbacks for movement, input, and state updates.
-2. **Scene Graph Update:** Walks down from `app.stage`, cascades parent transforms (`position`, `scale`, `rotation`, `alpha`) to children, updates world matrices and bounds, and runs optional culling.
-3. **Render Pass:** Traverses the tree in draw order, batches compatible items, and issues GPU draw calls through the active WebGPU/WebGL2 pipeline.
+- **What PixiJS v8 is:** An open-source, GPU-accelerated 2D rendering engine for browsers and desktop/mobile wrappers (Tauri, Electron) using WebGL and optionally WebGPU, with a Canvas fallback.
+- **v8 Packaging & Init:** Unified into a single `pixi.js` package (replacing separate `@pixi/*` packages) with asynchronous startup (`await app.init(...)`).
+- **Modular Core:** Every major subsystem (assets, renderers, application plugins, environment detection) is wired through a unified extension registry (`ExtensionType.*`).
 
 ---
 
-## Key Components & Concepts
+## Key Components & Mental Model
 
-- **`Application`:** Convenience wrapper that creates and connects the `Renderer`, `Ticker`, `app.stage` root container, and `app.canvas`.
-- **`Renderer`:** Automatically picks WebGPU or WebGL2 and executes GPU draw pipelines.
-- **Scene Graph (`Container` + Leaf Nodes):**
-  - `Container` is the only node meant to hold children.
-  - Leaf nodes (`Sprite`, `Graphics`, `Text`, `Mesh`) draw content and should not contain children in v8.
-  - Default draw order follows tree order (painter's algorithm: later children draw on top), configurable via `zIndex`, `sortChildren`, or `RenderLayer`.
-- **Texture Lifecycle:**
-  $$\text{Image / Canvas / Video} \rightarrow \text{TextureSource (GPU pixel data)} \rightarrow \text{Texture (frame / UV view)} \rightarrow \text{Sprite}$$
-- **`RenderGroup`:** Turns a `Container` into a self-contained GPU rendering unit. When its children do not change structurally, moving, scaling, rotating, or fading the group runs on the GPU with near-zero CPU cost.
-- **`RenderLayer`:** Decouples global draw order from logical parent transforms (for example, keeping health bars above terrain while still following a character's position).
-- **`GCSystem`:** Tracks unused GPU resources (textures, buffers, bind groups) and unloads them after `maxUnusedTime`.
+| Component | Role in PixiJS v8 | Why It Matters for Onboarding |
+| :--- | :--- | :--- |
+| `Application` | Convenience wrapper that creates a `Renderer`, root `stage` (`Container`), and `Ticker`. | Uses async `await app.init(options)` in v8; options like `backgroundAlpha: 1` and `antialias: false` affect low-end mobile speed. |
+| `Renderer` | Draws the scene graph via WebGPU, WebGL, or Canvas using modular systems and `RenderPipe`s. | Auto-selects WebGPU/WebGL; batching and state switches happen here. |
+| `Container` & Scene Graph | Tree of display nodes (`Sprite`, `Graphics`, `Text`, `Mesh`, `ParticleContainer`). | Parent transforms (position, scale, rotation, alpha) cascade down to children; scene structure directly drives batching. |
+| `RenderGroup` | Marks a `Container` subtree as a self-contained GPU rendering unit. | Lets you move, scale, rotate, or fade large stable subtrees on the GPU with near-zero CPU matrix recalculation. |
+| `RenderLayer` | Decouples visual draw order from the logical parent-child tree. | Lets objects (e.g., health bars, overlays) inherit logical transforms while drawing in a top layer. |
+| `Assets` | Async loader, resolver, and cache manager (`Assets.load`, `Assets.unload`). | Manages spritesheets, `@0.5x` low-res variants, and explicit unloading. |
+| `Ticker` | `requestAnimationFrame`-synced clock driving frame updates. | Runs game/UI update logic each frame; heavy per-frame work here causes CPU bottlenecks. |
+| `Events` | Federated pointer, mouse, and touch hit-testing system (`eventMode`, `interactiveChildren`, `hitArea`). | Crawling deep trees on pointer move burns CPU unless restricted. |
+| `Filters` & `Masks` | Post-processing shader effects (`Filters`) and visibility clipping (`Masks`). | Filters allocate offscreen textures; mask cost varies sharply by type (scissor rect vs. stencil vs. filter). |
+| `GCSystem` / `RenderableGCSystem` | Automatic GPU memory garbage collector for unused textures, buffers, and geometry. | Prevents GPU memory leaks, complemented by manual `.destroy()` and `texture.source.unload()`. |
+| `Extensions` | Plugin metadata system (`ExtensionType.*`) powering loaders, render pipes, and app lifecycle hooks. | Explains how PixiJS stays tree-shakeable and extensible. |
 
 ---
 
-## Design Decisions & Performance Boundaries
+## How a Frame Renders (Performance Mental Model)
 
-- **CPU-Bound vs GPU-Bound:**
-  - *CPU-bound:* Too many scene-graph nodes, frequent bounds calculations, unguarded hit-testing, rebuilding `Graphics` geometry every frame, or running culling (`cullable = true`) on too many objects.
-  - *GPU-bound:* High fill rate, too many draw calls from broken batching, large `Text` re-uploads, expensive `Sprite` masks, or heavy chained `Filters`.
-- **What Breaks Batching:**
-  - Interleaving different object types (`Sprite` -> `Graphics` -> `Sprite`).
-  - Switching blend modes mid-sequence.
-  - Exceeding hardware texture-slot limits (~16 textures per batch).
-  - Applying masks or post-processing filters.
-- **GPU Memory Ownership:**
-  - JavaScript garbage collection does not immediately free GPU textures. Release unused resources explicitly with `.destroy(...)` or `texture.source.unload()`, and stagger bulk texture destruction to avoid frame stutters.
+Understanding this pipeline explains nearly every tip in CTO Serhii's priority guide:
+
+```text
+Ticker update (CPU)
+  -> Scene Graph transform pass (skipped inside GPU-moved RenderGroups)
+  -> Culling check (disabled by default; enable with cullable = true only if GPU-bound)
+  -> Batching by: [Object Type] + [Texture Slot (up to 16)] + [Blend Mode]
+  -> GPU Draw Calls (sprites, small graphics <= 100 pts, cached containers, ParticleContainer)
+  -> Masking & Filter Passes (scissor rect -> stencil buffer -> offscreen render textures)
+  -> Periodic Texture/Resource GC (or manual staggered unload/destroy)
+```
+
+- **Why batch breaks hurt:** Alternating `Sprite / Graphics / Sprite / Graphics` or `Screen / Normal / Screen / Normal` blend modes splits one batch into multiple GPU draw calls, raising CPU/driver overhead.
+- **CPU-bound vs. GPU-bound:**
+  - *CPU-bound:* Too many deep transform updates, recursive hit-testing (`Events`), per-frame `Text` canvas redraws, complex `Graphics` rebuilds, or enabling culling when CPU is already busy.
+  - *GPU-bound:* Too many offscreen `Filters`, `Sprite` masks, un-culled off-screen pixels, huge un-atlased textures, or high-resolution `Text`.
+
+---
+
+## Design Decisions & Workspace Boundaries
+
+- **Learning-first track:** This repository is currently focused on structured onboarding notes and mental models; no application code is written until [PLAN.md](./PLAN.md) is approved.
+- **Read-only `resources/`:** Source files under `resources/` are never modified; derived guides and logs live under `docs/`.
+- **State tracking:** Every resource drop and study milestone updates [STATE.md](./STATE.md).
 
 ---
 
@@ -57,18 +63,21 @@ Every frame runs three ordered phases:
 
 | Term | Plain-English Meaning |
 | :--- | :--- |
-| **Batching** | Grouping compatible objects into one GPU instruction to minimize draw calls. |
-| **`cacheAsTexture`** | v8 replacement for `cacheAsBitmap`; snapshots a static `Container` subtree into one texture. |
-| **Culling** | Skipping off-screen objects before drawing (`cullable = true`, `cullArea`, `Culler`). |
-| **`deltaTime`** | Normalized elapsed frame time provided by `Ticker` so animations stay speed-consistent across refresh rates. |
-| **Draw Call** | One render command sent from the CPU to the GPU. |
-| **`GCSystem`** | PixiJS's automatic GPU resource garbage collector for idle textures and buffers. |
-| **Hit Testing / `hitArea`** | Checking whether a pointer event hits an object; setting a simple `Rectangle` `hitArea` avoids costly geometry checks. |
-| **Leaf Node** | A renderable object (`Sprite`, `Graphics`, `Text`, `Mesh`) that draws pixels and does not hold child nodes in v8. |
-| **`RenderGroup`** | A `Container` subtree whose render instructions are cached on the GPU for fast whole-group transforms. |
-| **`RenderLayer`** | A render-order layer that draws attached objects together independent of their transform parent. |
-| **Scene Graph** | Hierarchical parent-child tree of `Container`s and renderable objects rooted at `app.stage`. |
-| **Scissor Rect** | Fastest GPU mask type; clips rendering to an axis-aligned rectangle. |
-| **Spritesheet** | One packed texture atlas holding multiple sub-images to cut texture switches and keep batches intact. |
-| **Stencil Buffer** | Offscreen GPU buffer used by `Graphics` masks to clip arbitrary vector shapes. |
-| **`TextureSource`** | v8 replacement for `BaseTexture`; holds the underlying GPU pixel source shared by `Texture` views. |
+| **Draw Call** | One command sent from the CPU to the GPU asking it to draw a batch of geometry. Fewer draw calls usually mean higher FPS. |
+| **Batching** | Grouping compatible objects (same type, same blend mode, up to 16 textures) into a single draw call. |
+| **Spritesheet (Texture Atlas)** | One larger image packing many smaller sprites together with a JSON coordinate map, avoiding texture swaps. |
+| **CPU-Bound vs. GPU-Bound** | Whether frame time is limited by JavaScript/tree logic on the CPU or pixel/shader/memory work on the GPU. |
+| **Culling** | Skipping draw work for objects outside the visible viewport (`cullable = true` or `Culler.shared.cull`). Saves GPU work at a small CPU bounds-check cost. |
+| **Scene Graph** | The parent-child tree of `Container`s and display objects rooted at `app.stage`. |
+| **Render Group** | A `Container` subtree compiled into its own GPU unit so transforming the group does not walk children on the CPU. |
+| **Render Layer** | A draw-order bucket that lets an object stay logically parented to one node while rendering in another layer's stack order. |
+| **Scissor Rect** | Hardware GPU clipping along an axis-aligned rectangle; the fastest mask method. |
+| **Stencil Buffer** | A per-pixel GPU mask buffer used by vector `Graphics` masks (faster than sprite filters, slower than scissor rects). |
+| **Blend Mode** | Formula controlling how drawn pixels combine with background pixels (e.g., `normal`, `screen`); switching it breaks batches. |
+| **Filter Area** | Explicit `Rectangle` bounds on a filtered container so PixiJS skips measuring children each frame. |
+| **Texture Source (`TextureSource`)** | PixiJS v8 replacement for `BaseTexture`; holds the underlying GPU image/canvas/video resource and supports `.unload()`. |
+| **Bitmap Text (`BitmapText`)** | Text rendered from a pre-generated character atlas (sprites) rather than redrawing a 2D canvas on every text change. |
+| **Power-of-Two Texture** | A texture whose width and height are powers of 2 (e.g., 512, 1024, 2048); padding full-screen filters can force allocation into the next larger tier. |
+| **Render Bundle (WebGPU)** | A pre-recorded sequence of WebGPU draw commands (`beginBundle`/`endBundle`/`executeBundle`) replayed with minimal CPU cost. |
+| **Transient Render Texture (WebGPU)** | An antialiased render texture (`transient: true`) whose multisample buffers are discarded after one pass instead of written back to memory. |
+| **Hit Area (`hitArea`)** | A fixed geometric shape (e.g., `Rectangle`) used for pointer hit-testing instead of checking every child object recursively. |

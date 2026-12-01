@@ -6,31 +6,36 @@
 
 ## Metadata
 
-- **Status:** Initialized — Phase 1 CTO study plan and guide ready (no code yet).
-- **Git Mode:** `local-only` *(options: `local-only`, `private-remote`, `public-deliverable`)*
-- **Current Focus:** Studying PixiJS v8 docs and performance optimization per [cto-said-before-onboarding.md](../resources/cto-said-before-onboarding.md).
+- **Status:** Initialized — Track 1 (`cto-said-before-onboarding.md`) plan & PixiJS v8 summary ready for review.
+- **Git Mode:** `local-only` *(remote `origin` points to `private-expo-onboarding`; awaiting user confirmation before switching to `private-remote`)*
+- **Current Focus:** [cto-said-before-onboarding.md](../resources/cto-said-before-onboarding.md) — PixiJS v8 Performance Tips (`P0`) & Full Documentation Plan.
 
 ---
 
 ## Checklist
 
-- [x] Initialize project docs ([Root README.md](../README.md), [STATE.md](./STATE.md), [PLAN.md](./PLAN.md), [ARCHITECTURE.md](./ARCHITECTURE.md), `.gitignore`) and sync link-only logging rule.
-- [x] Analyze [cto-said-before-onboarding.md](../resources/cto-said-before-onboarding.md) and create [pixijs-v8-cto-study-guide.md](./study/pixijs-v8-cto-study-guide.md).
-- [ ] Review and approve [PLAN.md](./PLAN.md) and confirm `Git Mode` (`local-only` vs `private-remote`).
-- [ ] Complete Phase 1: PixiJS v8 mental model and architecture (`intro`, `architecture`, `render-loop`, `scene-graph`, v8 changes).
-- [ ] Complete Phase 2 (CTO Priority): Performance Tips mastery (batching, spritesheets, `Graphics`/`Text`/`BitmapText`, Masks, Filters, Blend Modes, Culling, Events, `cacheAsTexture`, `RenderGroup`, `RenderLayer`, GPU GC).
-- [ ] Complete Phase 3: Core PixiJS v8 components and asset lifecycle (`Application`, `Assets`, `Textures`, `Sprite` variants, `Graphics`, `Text` variants, `Mesh`, `ParticleContainer`, `Accessibility`, `Environments`).
-- [ ] Ingest next onboarding files added to `resources/` and decide when to start hands-on code labs (Phase 4).
+### Initialization & Rules
+- [x] Read [cto-said-before-onboarding.md](../resources/cto-said-before-onboarding.md) and study official PixiJS 8.x docs.
+- [x] Initialize [Root README.md](../README.md), [ARCHITECTURE.md](./ARCHITECTURE.md), [PLAN.md](./PLAN.md), and [pixijs-v8-onboarding-guide.md](./pixijs-v8-onboarding-guide.md).
+- [x] Update logging rules for strict log-only chat replies (ordered by file, date, sequence) and add `.gitignore`.
+- [ ] User approves [PLAN.md](./PLAN.md) and confirms `Git Mode` (`local-only` vs. `private-remote`).
+
+### Track 1 — `cto-said-before-onboarding.md` (PixiJS v8)
+- [x] Phase 0: High-level summary of CTO links + mental model & glossary.
+- [ ] Phase 1: Core Foundations (`intro`, `architecture`, `scene-graph`, `render-loop`, `application`, `assets`, `ticker`, `migrations/v8`).
+- [ ] Phase 2 (`P0`): Performance Tips deep dive (all 10 sections + `RenderGroup`, `RenderLayer`, `GCSystem`, `Culler`).
+- [ ] Phase 3: Scene Objects, `Events`, `Filters`, `Renderers`, and `TypeScript`.
+- [ ] Phase 4: Hands-on local DevTools verification labs *(optional, on approval)*.
 
 ---
 
 ## Open Blockers
-- None — awaiting user review of [PLAN.md](./PLAN.md), `Git Mode` preference, and next `resources/` context.
+- Waiting for user approval of [PLAN.md](./PLAN.md) (and confirmation of next phase + `Git Mode`).
 
 ---
 
 ## Next Step
-Review [PLAN.md](./PLAN.md) and [pixijs-v8-cto-study-guide.md](./study/pixijs-v8-cto-study-guide.md), then pick a topic to drill into, add more files to `resources/`, or approve optional hands-on code labs.
+Review [PLAN.md](./PLAN.md) and [pixijs-v8-onboarding-guide.md](./pixijs-v8-onboarding-guide.md), then confirm whether to start Phase 1, jump straight to Phase 2 (`P0` Performance Tips), or process a new file in `resources/`.
 
 ---
 
@@ -38,4 +43,5 @@ Review [PLAN.md](./PLAN.md) and [pixijs-v8-cto-study-guide.md](./study/pixijs-v8
 
 | Date | Summary | Link |
 | :--- | :--- | :--- |
-| Initial | Copied project template. | [README.md](../README.md) |
+| Initial | Copied project template. | [Root README.md](../README.md) |
+| 2026-12-01 | Initialized workspace, enforced log-only chat rule, drafted PixiJS v8 plan, architecture/glossary, and CTO link summary. | [2026-12-01-001-cto-said-before-onboarding.md](./logs/20261201/2026-12-01-001-cto-said-before-onboarding.md) |
