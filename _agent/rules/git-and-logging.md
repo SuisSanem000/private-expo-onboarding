@@ -18,8 +18,8 @@ Follow `Git Mode` in [STATE.md](../../docs/STATE.md):
 
 ## 4. Living State & Markdown-First Logs
 - Update [STATE.md](../../docs/STATE.md) after every milestone (focus, checklist, blockers, next step, changelog).
-- Save substantive analyses, walkthroughs, or reports to `docs/logs/YYYYMMDD/YYYY-MM-DD-NNN-short-slug.md` (see [logs README](../../docs/logs/README.md)).
-- Reply in chat with a brief summary and clickable links—never duplicate long walls of text in both chat and log files.
+- Save every full response, analysis, walkthrough, or report to `docs/logs/YYYYMMDD/YYYY-MM-DD-NNN-<file-or-topic-slug>.md` (named by date, daily sequence order `NNN`, and target file or topic; see [logs README](../../docs/logs/README.md)).
+- Reply in chat with **ONLY** the clickable `file://` link to that log file—never write response text, summaries, or headings directly in chat.
 
 ## 5. Self-Updating Rules
 - Whenever the user adds or changes a workflow preference in chat, immediately update the matching `_agent/rules/*.md` file and add a row to its `Rule History` table.
@@ -31,3 +31,4 @@ Follow `Git Mode` in [STATE.md](../../docs/STATE.md):
 | Date | Change |
 | :--- | :--- |
 | Initial | Atomic commits, `Git Mode` push policy, privacy hygiene, markdown-first logging, and self-updating rules. |
+| 2026-12-01 | Enforce saving every response to dated/ordered file-based logs and replying in chat with only the clickable `file://` link. |

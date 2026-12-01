@@ -1,9 +1,14 @@
 # Session Logs
 
-Substantive agent reports, deep reviews, and walkthroughs live here instead of long chat walls of text.
+Every agent response, report, review, and walkthrough lives here instead of in chat.
 
 ## Naming & Format
-- **Path:** `docs/logs/YYYYMMDD/YYYY-MM-DD-NNN-short-slug.md` (use `lowercase-with-dashes`).
+- **Path:** `docs/logs/YYYYMMDD/YYYY-MM-DD-NNN-<file-or-topic-slug>.md` (use `lowercase-with-dashes`, ordered by date, daily sequence `NNN`, and source file or topic).
 - Keep entries concise (Upper-B2 English, bullet lists, tables, clickable relative links).
-- Reply in chat with a brief summary and clickable `file://` links—never duplicate the full log body in chat.
-- For quick status updates, edit [STATE.md](../STATE.md) directly instead of creating a new log file.
+- Reply in chat with **ONLY** the clickable `file://` link to the log file—never put response text directly in chat.
+- Keep [STATE.md](../STATE.md) updated with task checklists, focus, blockers, and changelog links.
+
+## Log Index
+
+| Date | Order | Source / Topic | Log File |
+| :--- | :--- | :--- | :--- |
