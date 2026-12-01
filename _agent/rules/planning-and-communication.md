@@ -12,13 +12,13 @@ Align before doing major work and keep all writing crisp, scannable, and clickab
 
 ## 3. Clickable Links Everywhere
 - Every file or folder referenced in `.md` docs must be a working relative markdown link (e.g., `[ARCHITECTURE.md](../../docs/ARCHITECTURE.md)`).
-- Save every full response in `docs/logs/YYYYMMDD/YYYY-MM-DD-NNN-<file-or-topic-slug>.md` and reply in chat with **ONLY** the clickable `file://` link to that file. Update affected links immediately whenever files move or rename.
+- **Log-only chat replies:** Save full responses to `docs/logs/YYYYMMDD/` and reply in chat with **only** the clickable `file://` markdown link to the response log file—never output response prose in chat. Update affected links immediately whenever files move or rename.
 
 ## 4. Glossary for Unfamiliar Terms
 - When introducing unfamiliar domain terms, protocols, or framework jargon in docs, include a brief plain-English glossary table at the bottom of that file.
 
 ## 5. Direct Answers
-- When the user asks a direct factual or terminology question, write the crisp answer directly in the dated log file in `docs/logs/YYYYMMDD/` with zero preamble, and output **ONLY** the clickable `file://` link in chat.
+- When the user asks a direct factual or terminology question, answer immediately in plain words inside the log file with zero preamble, and output only the log link in chat.
 
 ---
 
@@ -27,4 +27,4 @@ Align before doing major work and keep all writing crisp, scannable, and clickab
 | Date | Change |
 | :--- | :--- |
 | Initial | Plan-first workflow, Upper-B2 concise style, clickable links, glossaries, and direct answers. |
-| 2026-12-01 | Chat replies must be link-only pointers to the dated/ordered response markdown file in `docs/logs/`. |
+| 2026-12-01 | Added strict log-only chat reply rule (chat outputs only the clickable `file://` link to the log file). |

@@ -12,8 +12,8 @@ Close every completed unit of work cleanly so the next session picks up with zer
 
 ## Steps
 
-1. **Write Log Entry *(every response)***
-   - Save every response, analysis, summary, or walkthrough to `docs/logs/YYYYMMDD/YYYY-MM-DD-NNN-<file-or-topic-slug>.md` ordered by date, daily sequence `NNN`, and target file or topic (see [logs README](../../../docs/logs/README.md)).
+1. **Write Log Entry *(every substantive response)***
+   - Save every response, analysis, summary, or walkthrough to `docs/logs/YYYYMMDD/YYYY-MM-DD-NNN-<file-or-topic-slug>.md` (ordered `001`, `002`, ... per date, named after the source file or topic; see [logs README](../../../docs/logs/README.md)).
    - Keep it concise Upper-B2 English with bullet lists, tables, and clickable links.
 
 2. **Update Living State & Root README**
@@ -31,5 +31,5 @@ Close every completed unit of work cleanly so the next session picks up with zer
    - Commit atomically with Conventional Commits (`feat`, `fix`, `docs`, `refactor`, `test`, `chore`).
    - Check `Git Mode` in [STATE.md](../../../docs/STATE.md): push only when allowed (`private-remote`, or explicitly approved `public-deliverable`); never push in `local-only`.
 
-6. **Reply Link-Only**
-   - Reply in chat with **ONLY** the clickable `file://` link to the new log file—never write response text, summaries, or headings in chat.
+6. **Reply With Log Link Only**
+   - Output **only** the clickable `file://` markdown link to the saved log file in chat—never put response prose or summaries in chat.
