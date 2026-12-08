@@ -32,7 +32,7 @@ Updated all workspace markdown files to match your `projects/` multi-project lay
 
 ## Ready for Project 2
 
-Everything is aligned and ready. As soon as you say **"go"**, we will start **Project 2 — Phase 1** inside [`projects/project2-cto-said-learn-stuff/`](../../../project2-cto-said-learn-stuff/) following [`start-prompt-PixiJS-v8-Mastery-Agent-Playbook.md`](../../../../resources/project2-cto-said-learn-stuff/start-prompt-PixiJS-v8-Mastery-Agent-Playbook.md) (keeping [`projects/project-1-getting-ready-for-the-job-start/`](../../../project-1-getting-ready-for-the-job-start/) queued until after Project 2).
+Everything is aligned and ready. As soon as you say **"go"**, we will start **Project 2 — Phase 1** inside [`projects/p2-pixijs-mastery/`](../../../p2-pixijs-mastery/) following [`start-prompt-PixiJS-v8-Mastery-Agent-Playbook.md`](../../../../resources/project2-cto-said-learn-stuff/start-prompt-PixiJS-v8-Mastery-Agent-Playbook.md) (keeping [`projects/p1-job-prep/`](../../../p1-job-prep/) queued until after Project 2).
 
 ---
 

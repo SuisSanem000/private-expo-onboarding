@@ -18,15 +18,15 @@ Each project has its read-only inputs in `resources/<project-name>/` and its imp
 
 | Order | Project | Resources (Read-Only) | Implementation Folder | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| **1st (Active Focus)** | **Project 2 — CTO Onboarding Study** | [`resources/project2-cto-said-learn-stuff/`](resources/project2-cto-said-learn-stuff/) | [`projects/project2-cto-said-learn-stuff/`](projects/project2-cto-said-learn-stuff/) | Ready to start on user "go" via [`start-prompt-PixiJS-v8-Mastery-Agent-Playbook.md`](resources/project2-cto-said-learn-stuff/start-prompt-PixiJS-v8-Mastery-Agent-Playbook.md) |
-| **2nd (Queued)** | **Project 1 — Job Start Readiness** | [`resources/project-1-getting-ready-for-the-job-start/`](resources/project-1-getting-ready-for-the-job-start/) | [`projects/project-1-getting-ready-for-the-job-start/`](projects/project-1-getting-ready-for-the-job-start/) | Queued until Project 2 completes or user requests |
+| **1st (Active Focus)** | **Project 2 — CTO Onboarding Study** | [`resources/project2-cto-said-learn-stuff/`](resources/project2-cto-said-learn-stuff/) | [`projects/p2-pixijs-mastery/`](projects/p2-pixijs-mastery/) | Ready to start on user "go" via [`start-prompt-PixiJS-v8-Mastery-Agent-Playbook.md`](resources/project2-cto-said-learn-stuff/start-prompt-PixiJS-v8-Mastery-Agent-Playbook.md) |
+| **2nd (Queued)** | **Project 1 — Job Start Readiness** | [`resources/project-1-getting-ready-for-the-job-start/`](resources/project-1-getting-ready-for-the-job-start/) | [`projects/p1-job-prep/`](projects/p1-job-prep/) | Queued until Project 2 completes or user requests |
 
 ---
 
 ## How to Work in This Workspace
 
 1. **Start or resume work:** Read [`core-ai-agent-rules.md`](_agent/rules/core-ai-agent-rules.md), [`projects/docs/rules.md`](projects/docs/rules.md), [`projects/docs/STATE.md`](projects/docs/STATE.md), and [`projects/docs/PLAN.md`](projects/docs/PLAN.md).
-2. **Start Project 2 first:** Follow [`start-prompt-PixiJS-v8-Mastery-Agent-Playbook.md`](resources/project2-cto-said-learn-stuff/start-prompt-PixiJS-v8-Mastery-Agent-Playbook.md) and [`cto-said-before-onboarding.md`](resources/project2-cto-said-learn-stuff/cto-said-before-onboarding.md) inside [`projects/project2-cto-said-learn-stuff/`](projects/project2-cto-said-learn-stuff/) one phase at a time.
+2. **Start Project 2 first:** Follow [`start-prompt-PixiJS-v8-Mastery-Agent-Playbook.md`](resources/project2-cto-said-learn-stuff/start-prompt-PixiJS-v8-Mastery-Agent-Playbook.md) and [`cto-said-before-onboarding.md`](resources/project2-cto-said-learn-stuff/cto-said-before-onboarding.md) inside [`projects/p2-pixijs-mastery/`](projects/p2-pixijs-mastery/) one phase at a time.
 3. **Update from new resources:** When new notes or files are added inside [`resources/`](resources/) (read-only—see [`inbox.md`](resources/inbox.md)), ingest them into [`projects/docs/rules.md`](projects/docs/rules.md), [`projects/docs/PLAN.md`](projects/docs/PLAN.md), and [`projects/docs/STATE.md`](projects/docs/STATE.md).
 
 ---
@@ -49,8 +49,8 @@ private-expo-onboarding/
     │   ├── PLAN.md                                 # Goal, scope, ordered steps, verification
     │   ├── rules.md                                # Project-specific domain rules & tools
     │   └── logs/                                   # Saved full agent responses (YYYYMMDD/NNN-slug.md)
-    ├── project-1-getting-ready-for-the-job-start/  # Project 1 implementation (queued)
-    └── project2-cto-said-learn-stuff/              # Project 2 implementation (active focus first)
+    ├── p1-job-prep/                                # Project 1 implementation (queued)
+    └── p2-pixijs-mastery/                          # Project 2 implementation (active focus first)
 ```
 
 *(Note: optional template folders `.harness/` and `.gemini/` are not present in this repository.)*

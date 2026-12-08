@@ -16,10 +16,10 @@ Project-specific rules, domain facts, quality targets, and tools for [`projects/
 ## 1. Domain & Scope Rules
 
 - **Multi-project structure:** Each project stores read-only inputs in `resources/<project-name>/` and implementation files inside `projects/<project-name>/`. Shared workspace docs live in [`projects/docs/`](.).
-- **Project 2 (active focus first):** [`project2-cto-said-learn-stuff`](../project2-cto-said-learn-stuff/) using inputs from [`resources/project2-cto-said-learn-stuff/`](../../resources/project2-cto-said-learn-stuff/):
+- **Project 2 (active focus first):** [`p2-pixijs-mastery`](../p2-pixijs-mastery/) using inputs from [`resources/project2-cto-said-learn-stuff/`](../../resources/project2-cto-said-learn-stuff/):
   - [`cto-said-before-onboarding.md`](../../resources/project2-cto-said-learn-stuff/cto-said-before-onboarding.md) (CTO's PixiJS v8 intro and performance tips links).
   - [`start-prompt-PixiJS-v8-Mastery-Agent-Playbook.md`](../../resources/project2-cto-said-learn-stuff/start-prompt-PixiJS-v8-Mastery-Agent-Playbook.md) (5-phase hands-on PixiJS v8 mastery curriculum).
-- **Project 1 (queued):** [`project-1-getting-ready-for-the-job-start`](../project-1-getting-ready-for-the-job-start/) using inputs from [`resources/project-1-getting-ready-for-the-job-start/`](../../resources/project-1-getting-ready-for-the-job-start/) (previous projects and interview prep).
+- **Project 1 (queued):** [`p1-job-prep`](../p1-job-prep/) using inputs from [`resources/project-1-getting-ready-for-the-job-start/`](../../resources/project-1-getting-ready-for-the-job-start/) (previous projects and interview prep).
 - **PixiJS v8 technical rules (Project 2):**
   - Use **PixiJS `^8.0.0`** syntax only (never deprecated v7 APIs).
   - Bootstrap asynchronously with `const app = new Application(); await app.init({ ... });` and mount `app.canvas` (never `app.view`).
@@ -42,7 +42,7 @@ Project-specific rules, domain facts, quality targets, and tools for [`projects/
 - **Keep root harness untouched:** Never modify [`_agent/`](../../_agent/), [`README.md`](../../README.md), or [`.gitignore`](../../.gitignore) unless explicitly requested by the user or required by an approved spec.
 - **Keep `resources/` read-only:** Never create, edit, move, rename, or delete anything inside [`resources/`](../../resources/).
 - **Keep all project work in `projects/`:** All deliverables, code, research, and project docs stay inside [`projects/`](../).
-- **Naming:** Keep existing user-created project folder names as-is. Use strict `kebab-case` for all new files and folders inside [`projects/`](../), except standard uppercase entry points (`README.md`, `STATE.md`, `PLAN.md`) and names strictly required by frameworks or the Project 2 playbook (`StatsHUD.ts`, `BatchingLab.ts`, `GraphicsAndTextLab.ts`, `PoolAndCullLab.ts`, `BugHuntChallenge.ts`).
+- **Naming:** Use strict `kebab-case` for all folders and files inside [`projects/`](../), except standard uppercase entry points (`README.md`, `STATE.md`, `PLAN.md`) and names strictly required by frameworks or the Project 2 playbook (`StatsHUD.ts`, `BatchingLab.ts`, `GraphicsAndTextLab.ts`, `PoolAndCullLab.ts`, `BugHuntChallenge.ts`).
 
 ---
 

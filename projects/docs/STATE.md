@@ -15,7 +15,7 @@ Living status, version-control mode, and changelog for this workspace. All proje
 ## Current Status
 
 - **Status:** `Ready for Project 2 (Awaiting "Go")`
-- **Active Project:** [`project2-cto-said-learn-stuff`](../project2-cto-said-learn-stuff/) *(Project 1 queued)*
+- **Active Project:** [`p2-pixijs-mastery`](../p2-pixijs-mastery/) *(Project 1 queued)*
 - **Git Mode:** `local-only` *(options: `local-only` | `private-remote` | `public-deliverable`)*
 - **Last Updated:** `2026-12-08`
 
@@ -25,16 +25,16 @@ Living status, version-control mode, and changelog for this workspace. All proje
 
 - [x] Customize harness docs from `work/` to `projects/` and map Project 1 and Project 2
 - [x] Ingest Project 2 resources (`cto-said-before-onboarding.md` and `start-prompt-PixiJS-v8-Mastery-Agent-Playbook.md`)
-- [ ] Receive user `"go"` and complete Project 2 — Phase 1 inside [`projects/project2-cto-said-learn-stuff/`](../project2-cto-said-learn-stuff/)
-- [ ] Complete Project 2 Phases 2–5 inside [`projects/project2-cto-said-learn-stuff/`](../project2-cto-said-learn-stuff/)
-- [ ] Start Project 1 inside [`projects/project-1-getting-ready-for-the-job-start/`](../project-1-getting-ready-for-the-job-start/)
+- [ ] Receive user `"go"` and complete Project 2 — Phase 1 inside [`projects/p2-pixijs-mastery/`](../p2-pixijs-mastery/)
+- [ ] Complete Project 2 Phases 2–5 inside [`projects/p2-pixijs-mastery/`](../p2-pixijs-mastery/)
+- [ ] Start Project 1 inside [`projects/p1-job-prep/`](../p1-job-prep/)
 
 ---
 
 ## Blockers & Next Step
 
 - **Blockers:** None *(note: optional template folders `.harness/` and `.gemini/` are not present in this repository root)*.
-- **Next Step:** Wait for user `"go"`, then immediately begin Project 2 — Phase 1 inside [`projects/project2-cto-said-learn-stuff/`](../project2-cto-said-learn-stuff/) following [`start-prompt-PixiJS-v8-Mastery-Agent-Playbook.md`](../../resources/project2-cto-said-learn-stuff/start-prompt-PixiJS-v8-Mastery-Agent-Playbook.md).
+- **Next Step:** Wait for user `"go"`, then immediately begin Project 2 — Phase 1 inside [`projects/p2-pixijs-mastery/`](../p2-pixijs-mastery/) following [`start-prompt-PixiJS-v8-Mastery-Agent-Playbook.md`](../../resources/project2-cto-said-learn-stuff/start-prompt-PixiJS-v8-Mastery-Agent-Playbook.md).
 
 ---
 
