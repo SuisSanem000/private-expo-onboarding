@@ -14,7 +14,7 @@ Active plan for major work inside [`projects/`](../). Update this file and get u
 
 ## Goal
 
-Complete **Project 2** inside [`projects/p2-pixijs-mastery/`](../p2-pixijs-mastery/) by executing the 5-phase PixiJS v8 Mastery & Performance Playbook requested by the CTO, then move to **Project 1** inside [`projects/p1-job-prep/`](../p1-job-prep/). Currently awaiting the user's `"go"` to start Project 2 — Phase 1.
+Complete **Project 1** ([`projects/p1-job-prep/`](../p1-job-prep/), now done) and **Project 2** ([`projects/p2-pixijs-mastery/`](../p2-pixijs-mastery/), Phases 1–5 of the PixiJS v8 Mastery & Performance Playbook). Phase 1 of Project 2 is built and awaiting confirmation for Phase 2.
 
 ---
 
@@ -22,10 +22,9 @@ Complete **Project 2** inside [`projects/p2-pixijs-mastery/`](../p2-pixijs-maste
 
 - **In Scope:**
   - Executing Phases 1–5 of [`start-prompt-PixiJS-v8-Mastery-Agent-Playbook.md`](../../resources/project2-cto-said-learn-stuff/start-prompt-PixiJS-v8-Mastery-Agent-Playbook.md) inside [`projects/p2-pixijs-mastery/`](../p2-pixijs-mastery/), one phase at a time.
-  - Verifying each phase in a live browser with console checks and FPS / draw-call measurements.
+  - Delivering Project 1 study guides inside [`projects/p1-job-prep/`](../p1-job-prep/).
   - Keeping [`STATE.md`](STATE.md), [`rules.md`](rules.md), and [`logs/`](logs/) up to date.
 - **Out of Scope (Non-Goals):**
-  - Implementing Project 1 right now (queued until after Project 2 or an explicit user request).
   - Editing anything inside [`resources/`](../../resources/) (strictly read-only).
   - Modifying locked root harness files ([`_agent/`](../../_agent/), [`README.md`](../../README.md), [`.gitignore`](../../.gitignore)) without explicit approval.
 
@@ -33,12 +32,12 @@ Complete **Project 2** inside [`projects/p2-pixijs-mastery/`](../p2-pixijs-maste
 
 ## Ordered Steps
 
-1. **Project 2 — Phase 1 (Workspace Setup & Live Telemetry HUD):** On user `"go"`, scaffold Vite + TypeScript + `pixi.js` (`^8.0.0`) inside [`projects/p2-pixijs-mastery/`](../p2-pixijs-mastery/) with `src/main.ts`, `src/utils/StatsHUD.ts`, and `src/scenes/`. Verify in browser and pause for review.
-2. **Project 2 — Phase 2 (Draw Call Batching & Texture Atlas Lab):** Build `src/scenes/BatchingLab.ts` with 4,000 animated sprites and a live toggle between Mode A (batch-breaker) and Mode B (batched runtime atlas). Measure and compare draw calls and FPS in browser, then pause for review.
-3. **Project 2 — Phase 3 (`GraphicsContext`, `BitmapText` & `cacheAsTexture` Lab):** Build `src/scenes/GraphicsAndTextLab.ts` with an unoptimized vs. optimized toggle covering shared `GraphicsContext`, `BitmapText`, and `cacheAsTexture()`. Verify in browser and pause for review.
-4. **Project 2 — Phase 4 (Zero-GC Ticker Loops, Culling & Object Pooling):** Build `src/scenes/PoolAndCullLab.ts` with `ObjectPool<T>`, zero-allocation ticker updates, `cullable = true` toggle across 5,000 entities, and explicit `.destroy()` scene cleanup. Verify in browser and pause for review.
-5. **Project 2 — Phase 5 (Interactive Code-Review & Bug-Hunt Challenge):** Create `src/scenes/BugHuntChallenge.ts` with 6 intentional PixiJS v8 performance and memory bugs for developer inspection, grading, and refactoring.
-6. **Project 1 (Queued — Job Start Readiness):** After Project 2 completes, review [`resources/project-1-getting-ready-for-the-job-start/`](../../resources/project-1-getting-ready-for-the-job-start/) and plan Project 1 deliverables inside [`projects/p1-job-prep/`](../p1-job-prep/).
+1. **Project 1 (Done — Job Start Readiness):** Delivered complete EXCO Game Studio preparation library (6 topic folders, 11 guides + [`README.md`](../p1-job-prep/README.md)) inside [`projects/p1-job-prep/`](../p1-job-prep/).
+2. **Project 2 — Phase 1 (Done — Workspace Setup & Live Telemetry HUD):** Scaffolded Vite + TypeScript + `pixi.js` (`8.23.0`) inside [`projects/p2-pixijs-mastery/`](../p2-pixijs-mastery/) with `src/main.ts`, `src/utils/StatsHUD.ts`, `Phase1IntroScene.ts`, and `phase-1-guide.md`.
+3. **Project 2 — Phase 2 (Next — Draw Call Batching & Texture Atlas Lab):** Build `src/scenes/BatchingLab.ts` with 4,000 animated sprites and a live toggle between Mode A (batch-breaker) and Mode B (batched runtime atlas). Measure and compare draw calls and FPS, then pause for review.
+4. **Project 2 — Phase 3 (`GraphicsContext`, `BitmapText` & `cacheAsTexture` Lab):** Build `src/scenes/GraphicsAndTextLab.ts` with an unoptimized vs. optimized toggle covering shared `GraphicsContext`, `BitmapText`, and `cacheAsTexture()`. Pause for review.
+5. **Project 2 — Phase 4 (Zero-GC Ticker Loops, Culling & Object Pooling):** Build `src/scenes/PoolAndCullLab.ts` with `ObjectPool<T>`, zero-allocation ticker updates, `cullable = true` toggle across 5,000 entities, and explicit `.destroy()` scene cleanup. Pause for review.
+6. **Project 2 — Phase 5 (Interactive Code-Review & Bug-Hunt Challenge):** Create `src/scenes/BugHuntChallenge.ts` with 6 intentional PixiJS v8 performance and memory bugs for developer inspection, grading, and refactoring.
 
 ---
 
