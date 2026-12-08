@@ -55,7 +55,7 @@ Your technical task codebase ([`Royal Jewel Vault`](../../resources/project-1-ge
 
 ## 4. Hands-On Coding Companion (Project 2)
 
-Pair this reading library with live PixiJS v8 performance coding in [`projects/p2-pixijs-mastery/`](../p2-pixijs-mastery/phase-1-guide.md) (Phase 1 is already built and ready to run; Phases 2–5 cover batching, `GraphicsContext`, `BitmapText`, object pooling, culling, and a bug-hunt challenge).
+Pair this reading library with the PixiJS v8 performance study library in [`projects/p2-pixijs-mastery/`](../p2-pixijs-mastery/README.md) (covering async init, draw-call batching, `GraphicsContext`, `BitmapText`, object pooling, culling, and a bug-hunt review).
 
 ---
 

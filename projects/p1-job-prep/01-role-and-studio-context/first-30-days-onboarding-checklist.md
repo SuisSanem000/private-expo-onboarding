@@ -18,7 +18,7 @@ Practical ramp-up plan and high-signal questions for your first month at **EXCO 
 - [ ] Run at least **two existing EXCO slot titles** locally and inspect their folder structure, PixiJS version, bundler (Vite/Webpack), and test setup.
 - [ ] Trace one complete spin from button click → RGS request → server payload → reel stop → win presentation.
 - [ ] Review EXCO's **Git branching, PR review, and CI/CD** rules so every commit follows studio standards.
-- [ ] Read [`pixijs-v8-rendering-and-performance.md`](../03-pixijs-and-animation-craft/pixijs-v8-rendering-and-performance.md) and finish the hands-on labs in [`p2-pixijs-mastery`](../../p2-pixijs-mastery/phase-1-guide.md).
+- [ ] Read [`pixijs-v8-rendering-and-performance.md`](../03-pixijs-and-animation-craft/pixijs-v8-rendering-and-performance.md) and study [`p2-pixijs-mastery`](../../p2-pixijs-mastery/README.md).
 
 ---
 

@@ -37,7 +37,7 @@ A breaking change in a shared package can break 10 live or upcoming games at onc
 ## 3. Growing Into Engine & Rendering Development
 
 Your screening notes mention moving from game development into **engine development / rendering**. Build toward that step deliberately:
-1. **Master PixiJS v8 internals (`p2-pixijs-mastery`):** Understand batching limits, GPU texture uploads, `GraphicsContext`, `BitmapText`, object pooling, and draw-call profiling inside [`phase-1-guide.md`](../../p2-pixijs-mastery/phase-1-guide.md).
+1. **Master PixiJS v8 internals (`p2-pixijs-mastery`):** Understand batching limits, GPU texture uploads, `GraphicsContext`, `BitmapText`, object pooling, and draw-call profiling inside [`p2-pixijs-mastery`](../../p2-pixijs-mastery/README.md).
 2. **Profile real bottlenecks:** Use Chrome DevTools Performance flamegraphs and WebGL draw-call telemetry to prove *why* a frame spiked (GC pause vs. shader pass vs. texture upload) before optimizing.
 3. **Learn custom shaders & filters:** Understand vertex/fragment shaders in PixiJS v8 (`GlProgram` / `GpuProgram` / `Filter`) for lightweight custom glows, coin trails, or distortion effects without heavy `RenderTarget` chains.
 4. **Improve developer tooling:** Build or refine asset-packing scripts, Vite build optimizations, and automated visual/flow test harnesses that speed up the whole team.

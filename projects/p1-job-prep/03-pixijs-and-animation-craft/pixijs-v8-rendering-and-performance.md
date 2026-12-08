@@ -1,6 +1,6 @@
 # PixiJS v8 Rendering & Performance
 
-Core **PixiJS v8** architecture and performance habits specifically requested by **Serhii** in [`cto-said-before-onboarding.md`](../../../resources/project2-cto-said-learn-stuff/cto-said-before-onboarding.md). Practice every concept hands-on in [`phase-1-guide.md`](../../p2-pixijs-mastery/phase-1-guide.md). Back to [`README.md`](../README.md).
+Core **PixiJS v8** architecture and performance habits specifically requested by **Serhii** in [`cto-said-before-onboarding.md`](../../../resources/project2-cto-said-learn-stuff/cto-said-before-onboarding.md). Study the full deep-dive guides in [`p2-pixijs-mastery`](../../p2-pixijs-mastery/README.md). Back to [`README.md`](../README.md).
 
 ## Table of Contents
 
