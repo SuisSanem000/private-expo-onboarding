@@ -79,11 +79,12 @@ Always-on behavior rules for any project, regardless of topic.
 
 *Applies only when the workspace is a Git repository or the user asks to initialize one.*
 
+- **Git Workflow (Feature Branches & PRs):** Never commit or push directly to `main`. Always create a feature branch (`feat/...` or `fix/...`), push the branch, and open a Pull Request via `gh pr create` so GitHub Copilot automatically reviews the diff before merging.
 - **Atomic commits after every change:** Commit after **each** logical change with a clear, short commit message describing what changed and why. Never bundle unrelated edits.
 - **Explicit push policy:** Follow `Git Mode` in [`projects/docs/STATE.md`](../../projects/docs/STATE.md):
-  - `local-only` *(default)*: Commit locally only; **never** push to any remote.
-  - `private-remote`: Commit and push after every logical change.
-  - `public-deliverable`: Push only clean, decoupled deliverables when explicitly approved by the user.
+  - `local-only` *(default)*: Commit on a feature branch locally only; **never** push or open a PR until remote pushes are enabled.
+  - `private-remote`: Commit on a feature branch, push the branch, and open a Pull Request via `gh pr create` for GitHub Copilot review before merging.
+  - `public-deliverable`: Push clean, decoupled deliverables on a feature branch and open a PR when explicitly approved by the user.
 - **Proper `.gitignore` and repository hygiene:** Keep [`.gitignore`](../../.gitignore) complete for OS files (`.DS_Store`, `Thumbs.db`), editors, secrets/env files (`.env*`), logs/temp files, and build/dependency caches. Never commit secrets or nested `.git/` folders.
 
 ---
@@ -97,3 +98,4 @@ Always-on behavior rules for any project, regardless of topic.
 | 2026-12-08 | Locked root harness (`_agent/`, `.harness/`, `.gemini/`, `README.md`, `.gitignore`) and moved all project work and docs (`STATE.md`, `PLAN.md`, `rules.md`, `logs/`) inside `work/`. |
 | 2026-12-08 | Clarified strict single-extension `kebab-case` for all folders and files (no multi-dot suffixes like `.prompt.md` or `.spec.md`). |
 | 2026-12-08 | Customized workspace folder from `work/` to `projects/`, with per-project subfolders mirroring `resources/<project>/` into `projects/<project>/` and shared docs in `projects/docs/`. |
+| 2026-12-08 | Added Git Workflow rule: never commit or push directly to `main`; always use feature branches (`feat/...` or `fix/...`) and open Pull Requests via `gh pr create` for GitHub Copilot review. |
